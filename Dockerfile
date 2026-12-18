@@ -71,6 +71,13 @@ RUN nrfutil toolchain-manager env --as-script --install-dir ${INSTALL_DIR} > /op
 # Source the environment in every shell session
 RUN echo 'source /opt/ncs_env.sh' >> /etc/bash.bashrc
 
+# The environment points PERL5LIB and PERLLIB at the Perl of the bundle, which breaks the lcov tools
+# run by the system Perl: their wrappers in /usr/local/bin run them without these variables
+RUN for t in $(dpkg -L lcov | grep '^/usr/bin/'); do \
+      printf '#!/bin/sh\nunset PERL5LIB PERLLIB\nexec %s "$@"\n' "$t" > "/usr/local/bin/${t##*/}" \
+      && chmod +x "/usr/local/bin/${t##*/}"; \
+    done
+
 # Set a few key variables that we know will be needed
 # These are set dynamically via the sourced script, but we set some basics here for Docker
 ENV NCS_INSTALL_DIR=${INSTALL_DIR}

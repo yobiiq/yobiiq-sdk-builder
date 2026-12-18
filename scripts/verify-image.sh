@@ -31,6 +31,7 @@ docker run --rm -e "EXPECTED_NCS_VERSION=${NCS_VERSION}" "${IMAGE_NAME}" /bin/ba
   echo "ninja $(ninja --version)"
   python3 --version
   arm-zephyr-eabi-gcc --version | head -n1
+  lcov --version
 
   echo "=== Checking the environment ==="
   echo "NCS_INSTALL_DIR: ${NCS_INSTALL_DIR:?not set}"

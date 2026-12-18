@@ -5,6 +5,15 @@ All notable changes to the YOBIIQ SDK Builder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.4.3] - Unreleased
+
+### Changed
+- nRF Connect SDK v3.4.3 (LTS), with Zephyr SDK 1.0.1, Python 3.12 and CMake 4.2 from its toolchain bundle
+
+### Fixed
+- lcov runs once the toolchain environment is loaded: the v3.4.3 environment points `PERL5LIB` and `PERLLIB` at the Perl of the bundle, which the system lcov cannot load, so wrappers run it without them
+- `verify-image.sh` also checks lcov
+
 ## [v3.2.6] - 2026-11-03
 
 ### Changed
@@ -51,5 +60,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docker layer caching for faster builds
 - Automated verification tests
 
+[v3.4.3]: https://github.com/yobiiq/yobiiq-sdk-builder/releases/tag/v3.4.3
 [v3.2.6]: https://github.com/yobiiq/yobiiq-sdk-builder/releases/tag/v3.2.6
 [v3.2.1]: https://github.com/yobiiq/yobiiq-sdk-builder/releases/tag/v3.2.1
