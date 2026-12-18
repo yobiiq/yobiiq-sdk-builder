@@ -25,7 +25,7 @@ The images follow the NCS releases, in step with the SDK releases. The image com
 |-------|-----|-------------|--------|
 | `v3.2.1` | v3.2.1 | v1.0.0 | Published |
 | `v3.2.6` | v3.2.6 | v1.0.6 | Published |
-| `v3.4.3` | v3.4.3 (LTS) | v3.4.3 | Ready, not published |
+| `v3.4.3` | v3.4.3 (LTS) | v3.4.3 | Published |
 
 From NCS 3.4.x on, the SDK version is the same as the NCS version, so the image, NCS and SDK versions all match.
 
@@ -214,7 +214,7 @@ The command is not available once the toolchain environment is loaded, because t
 |---------|-----|------------|--------------|
 | v3.2.1  | v3.2.1 | 0.17.0 | 2026-01-22 |
 | v3.2.6  | v3.2.6 | 0.17.0 | 2026-11-03 |
-| v3.4.3  | v3.4.3 | 1.0.1 | Unreleased |
+| v3.4.3  | v3.4.3 | 1.0.1 | 2026-12-18 |
 
 See [CHANGELOG.md](CHANGELOG.md) for the changes.
 
